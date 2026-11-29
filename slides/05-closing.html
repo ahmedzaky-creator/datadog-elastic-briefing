@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/dd.css">
+<style>
+  h1.cl-h1 {
+    font-size: 42px;
+    margin-top: 8px;
+    letter-spacing: -1.5px;
+  }
+  .sub.cl-sub {
+    margin-top: 6px;
+    font-size: 15.5px;
+    max-width: 980px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 16px;
+    height: 366px;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 4px;
+  }
+  .panel.ctrl::before { background: var(--amber); }
+  .panel.ops::before  { background: var(--teal); }
+
+  .p-tag {
+    font: 600 10px/1 var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .panel.ctrl .p-tag { color: var(--amber-d); }
+  .panel.ops  .p-tag { color: var(--teal-d); }
+
+  .panel h3 {
+    font-size: 19px;
+    font-weight: 650;
+    margin-top: 7px;
+    color: var(--ink);
+    letter-spacing: -.3px;
+  }
+  .ack-box {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12.2px;
+    line-height: 1.4;
+  }
+  .panel.ctrl .ack-box {
+    background: var(--pink-ll);
+    border: 1px solid #F5C2D1;
+    color: #7D1836;
+  }
+  .panel.ops .ack-box {
+    background: var(--purple-ll);
+    border: 1px solid var(--purple-l);
+    color: var(--purple-dd);
+  }
+
+  .pts {
+    list-style: none;
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .pts li {
+    font-size: 12.6px;
+    line-height: 1.42;
+    color: var(--char);
+    padding-left: 15px;
+    position: relative;
+  }
+  .pts li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 6.5px; height: 6.5px;
+    border-radius: 2px;
+  }
+  .panel.ctrl .pts li::before { background: var(--amber); }
+  .panel.ops  .pts li::before { background: var(--teal); }
+  .pts strong { color: var(--ink); font-weight: 650; }
+
+  /* Bottom All-In Reality Strip */
+  .tco-bar {
+    margin-top: 14px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+  .tco-side .tk {
+    font: 600 9.5px/1 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--lav);
+  }
+  .tco-side.dd .tk { color: var(--teal); }
+  .tco-side .tv {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 5px;
+    letter-spacing: -.4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tco-side .ts {
+    font-size: 11.8px;
+    color: rgba(255,255,255,.72);
+    margin-top: 2px;
+  }
+  .tco-div {
+    width: 1px;
+    height: 44px;
+    background: rgba(255,255,255,.16);
+  }
+</style>
+</head>
+<body class="soft" data-who="exec,cio,finops,sre" data-foot="COST GOVERNANCE &amp; ZERO INFRASTRUCTURE · THE BOTTOM LINE">
+
+<div class="eyebrow in1">COST CONTROL + ZERO INFRASTRUCTURE · THE REAL CONVERSATION</div>
+<h1 class="cl-h1 in2">Yes, Datadog can cost more. <span class="b">You control whether it does.</span></h1>
+<p class="sub cl-sub in3">Leave every noisy log indexed and Datadog gets expensive fast. Govern what you index, and you beat or match Elastic's license with zero servers to buy or run.</p>
+
+<div class="split">
+  <!-- Left: Cost Control -->
+  <div class="panel ctrl" data-d="1">
+    <div class="p-tag">1 · ACKNOWLEDGE THE RISK, SHOW THE CONTROLS</div>
+    <h3>Expensive by accident, predictable by design</h3>
+    <div class="ack-box">
+      <strong>Ungoverned trap ($388,865/yr):</strong> Index 100% of debug chatter and load-balancer healthchecks for 365 days and Datadog costs 2.3× Elastic's license.
+    </div>
+    <ul class="pts">
+      <li><strong>Daily index quotas &amp; exclusion filters:</strong> Hard-cap daily indexed events per team or service so a noisy deploy drops debug lines instead of spiking the invoice.</li>
+      <li><strong>Metrics from logs before dropping:</strong> Turn 100% of ingested logs into latency and error-count metrics at $0.10/GB, then route raw noise straight to $0 S3 Archive.</li>
+      <li><strong>Pooled APM host caps:</strong> Retention filters keep errors and slow traces inside the included 6,000 GB/mo host pool with zero surprise span overages.</li>
+    </ul>
+  </div>
+
+  <!-- Right: Zero Infra & Ease of Use -->
+  <div class="panel ops" data-d="2">
+    <div class="p-tag">2 · WHAT ELASTIC'S $168K LICENSE LEAVES OUT</div>
+    <h3>Zero cloud infra bills &amp; instant ease of use</h3>
+    <div class="ack-box">
+      <strong>Elastic's $168,000/yr is software only:</strong> You still pay cloud compute, NVMe disk, and cross-AZ network bills on <strong>21 cluster nodes</strong> every single month.
+    </div>
+    <ul class="pts">
+      <li><strong>No cluster infrastructure to buy (+$75k–$95k/yr saved):</strong> Elastic requires 728 GB of VM RAM, 12 TB of hot NVMe SSD, 9 TB of frozen cache SSD, and multi-AZ replication traffic. Datadog SaaS includes all compute and hot storage.</li>
+      <li><strong>No cluster operations tax:</strong> Zero shard sizing, JVM heap tuning, ILM rollover failures, or risky major-version upgrades across 21 Elasticsearch, Kibana, and APM nodes.</li>
+      <li><strong>Out-of-the-box ease of use:</strong> One agent and unified <span style="font-family:var(--mono)">service</span> tags pivot from an APM latency spike to the exact host metric and log line on day one.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tco-bar" data-d="3">
+  <div class="tco-side">
+    <div class="tk">Elastic Reality (License + 21-Node Cloud Infra)</div>
+    <div class="tv">$168k license + ~$80k/yr AWS infra = ~$248k+/yr</div>
+    <div class="ts">Before counting SRE hours spent patching, sizing, and rebalancing 21 nodes</div>
+  </div>
+  <div class="tco-div"></div>
+  <div class="tco-side dd">
+    <div class="tk">Datadog Controlled SaaS (20%–50% Live Logs)</div>
+    <div class="tv">$96,645 – $166,178/yr all-in (zero servers)</div>
+    <div class="ts">Cheaper on pure license alone, and dramatically cheaper once infra &amp; ops enter the room</div>
+  </div>
+</div>
+
+<script src="../js/dd.js"></script>
+</body>
+</html>
