@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/dd.css">
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+    height: 372px;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 4px;
+  }
+  .panel.dd::before { background: var(--teal); }
+  .panel.es::before { background: var(--purple); }
+
+  .p-tag {
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .panel.dd .p-tag { color: var(--teal-d); }
+  .panel.es .p-tag { color: var(--purple); }
+
+  .panel h3 {
+    font-size: 20px;
+    font-weight: 650;
+    margin-top: 8px;
+    color: var(--ink);
+  }
+  .pts {
+    list-style: none;
+    margin-top: 14px;
+    display: grid;
+    gap: 12px;
+  }
+  .pts li {
+    font-size: 13.2px;
+    line-height: 1.46;
+    color: var(--char);
+    padding-left: 16px;
+    position: relative;
+  }
+  .pts li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 7px;
+    width: 7px; height: 7px;
+    border-radius: 2px;
+  }
+  .panel.dd .pts li::before { background: var(--teal); }
+  .panel.es .pts li::before { background: var(--purple); }
+  .pts strong { color: var(--ink); font-weight: 650; }
+
+  .cold-bar {
+    margin-top: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .cb-tag {
+    font: 600 10px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--pink-d);
+    margin-bottom: 4px;
+  }
+  .cb-txt {
+    font-size: 12.8px;
+    line-height: 1.42;
+    color: var(--char);
+  }
+  .cb-math {
+    font: 600 11.5px/1.4 var(--mono);
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body data-who="exec,cio,finops,arch" data-foot="NEUTRAL ARCHITECTURAL BOUNDARIES">
+
+<div class="eyebrow in1">CREDIBILITY IN THE ROOM · UNBIASED ENGINEERING VERDICT</div>
+<h1 class="in2">When Datadog wins, and <span class="b">when Elastic wins.</span></h1>
+
+<div class="split">
+  <div class="panel dd" data-d="1">
+    <div class="p-tag">DATADOG IS CHEAPER OR WORTH IT ($85k–$166k vs. $168k)</div>
+    <h3>Selective log indexing + host-pooled APM</h3>
+    <ul class="pts">
+      <li><strong>Up to 50% live log indexing:</strong> Routing debug and healthcheck noise straight to S3 Archive ($0 Datadog fee) keeps Datadog 42%–49% cheaper at 15%–20% indexing and tied right at 50%.</li>
+      <li><strong>Trace-heavy microservices:</strong> 40 APM hosts include 6,000 GB/mo of trace ingestion and 15-month host metrics, whereas Elastic pays Hot RAM + 2× HA on every ingested trace span.</li>
+      <li><strong>Zero cluster operations at parity:</strong> Even at $166k vs $168k (50% live logs), Datadog eliminates sizing, upgrading, and shard-balancing 21 Elasticsearch, Kibana, APM, and Fleet instances.</li>
+    </ul>
+  </div>
+
+  <div class="panel es" data-d="2">
+    <div class="p-tag">ELASTIC WINS ON PURE LICENSE ($168k vs. $388.9k)</div>
+    <h3>100% 365-day live aggregations &amp; tiny events</h3>
+    <ul class="pts">
+      <li><strong>Strict 100% 365-day indexed mandate:</strong> If regulators forbid cold archive rehydration and require instant dashboards across 100% of raw logs for 365 days, Elastic's 1:1600 frozen tier wins decisively.</li>
+      <li><strong>Frequent multi-month cold analytics:</strong> Elastic's 2 Frozen ERUs ($28k/yr) allow unlimited S3 snapshot aggregations without per-rehydration event charges.</li>
+      <li><strong>Tiny sub-500 B log lines at high indexing %:</strong> Elastic prices by storage GB while Datadog indexes per million events; 500 B logs double Datadog's indexing line.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cold-bar" data-d="3">
+  <div>
+    <div class="cb-tag">HONEST COLD-QUERY DISCLOSURE FOR Q&amp;A</div>
+    <div class="cb-txt">Direct S3 Archive Search ($0.05/GB = $600/yr at 1 TB/mo) finds historical logs without rehydrating, but lacks aggregations. If an incident requires rehydrating a full 7-day window (3,500 GB raw / 700 GB compressed, 80% unindexed), Datadog remains $67.7k cheaper even after the incident.</div>
+  </div>
+  <div class="cb-math">
+    7d Rehydration = $70 scan + $3,556 index<br>
+    = +$3,626/incident ($96,645 → $100,271/yr)
+  </div>
+</div>
+
+<script src="../js/dd.js"></script>
+</body>
+</html>

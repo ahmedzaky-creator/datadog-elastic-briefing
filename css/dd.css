@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --purple: #632CA6;
+  --purple-d: #4B1F82;
+  --purple-dd: #2A1250;
+  --purple-l: #E9DEF8;
+  --purple-ll: #F6F1FC;
+  --violet: #A47CE8;
+  --lav: #C9B2F2;
+
+  --teal: #2FD3B5;
+  --teal-d: #0E8C76;
+  --teal-ll: #E6FBF6;
+  --amber: #FFB52E;
+  --amber-d: #946200;
+  --amber-ll: #FFF8E6;
+  --pink: #F2668B;
+  --pink-d: #B0284F;
+  --pink-ll: #FDEEF3;
+  --sky: #5AB8F2;
+  --sky-d: #1F6FA8;
+  --sky-ll: #EAF6FE;
+
+  --ink: #170B2B;
+  --char: #3A3150;
+  --grey: #6E6784;
+  --grey-l: #A39DB5;
+  --line: #E2DCEC;
+  --bg: #F7F5FB;
+  --slate: #C9C2D8;
+  --slate-l: #ECE8F3;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  padding: 50px 72px 56px;
+  background: #fff;
+  color: var(--ink);
+  user-select: none;
+}
+
+body.soft {
+  background: var(--bg);
+}
+
+body.ink {
+  background: radial-gradient(1200px 700px at 85% 10%, #3A1A6E 0%, #1E0D3A 45%, #120725 100%);
+  color: #fff;
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--purple);
+  flex-shrink: 0;
+}
+
+body.ink .eyebrow {
+  color: rgba(255, 255, 255, .64);
+}
+
+body.ink .eyebrow::before {
+  background: var(--lav);
+}
+
+/* Headings & Subtitles */
+h1, .h1 {
+  font-weight: 650;
+  font-size: 46px;
+  line-height: 1.05;
+  letter-spacing: -1.6px;
+  margin-top: 12px;
+  color: var(--ink);
+}
+
+body.ink h1, body.ink .h1 {
+  color: #fff;
+}
+
+h1 .b, .h1 .b {
+  color: var(--purple);
+}
+
+body.ink h1 .b, body.ink .h1 .b {
+  color: var(--lav);
+}
+
+.sub {
+  margin-top: 10px;
+  font-size: 17.5px;
+  line-height: 1.48;
+  color: var(--grey);
+  max-width: 860px;
+}
+
+body.ink .sub {
+  color: rgba(255, 255, 255, .72);
+}
+
+/* Top-right Audience Chips (.who) */
+.who-bar {
+  position: absolute;
+  top: 48px;
+  right: 72px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  z-index: 5;
+}
+
+.who {
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--char);
+}
+
+.who.exec { background: var(--amber-ll); border-color: #F6DF9E; color: var(--amber-d); }
+.who.cio  { background: var(--purple-ll); border-color: var(--purple-l); color: var(--purple); }
+.who.finops { background: var(--pink-ll); border-color: #F6C5D4; color: var(--pink-d); }
+.who.sre  { background: var(--teal-ll); border-color: #ADECE0; color: var(--teal-d); }
+.who.arch { background: var(--sky-ll); border-color: #BEE2FA; color: var(--sky-d); }
+
+body.ink .who {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .16);
+  color: rgba(255, 255, 255, .76);
+}
+
+/* Auto Footer (.foot) */
+.foot {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--grey-l);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.foot .wm {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.foot .wm::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--purple);
+}
+
+body.ink .foot {
+  color: rgba(255, 255, 255, .42);
+}
+
+body.ink .foot .wm::before {
+  background: var(--violet);
+}
+
+/* Cards & Chips */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.card.p {
+  background: var(--purple-ll);
+  border-color: var(--purple-l);
+}
+
+body.ink .card {
+  background: rgba(255, 255, 255, .05);
+  border-color: rgba(255, 255, 255, .12);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--char);
+}
+
+.chip.ga {
+  background: var(--teal-ll);
+  border-color: #ADECE0;
+  color: var(--teal-d);
+}
+
+.chip.pk {
+  background: var(--pink-ll);
+  border-color: #F6C5D4;
+  color: var(--pink-d);
+}
+
+.chip.pu {
+  background: var(--purple-ll);
+  border-color: var(--purple-l);
+  color: var(--purple);
+}
+
+body.ink .chip {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .16);
+  color: rgba(255, 255, 255, .82);
+}
+
+/* Pulse Dot (Slide #3 signature) */
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal);
+  animation: ring 2.4s var(--ease) infinite;
+}
+
+@keyframes ring {
+  0% { transform: scale(.65); opacity: .9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Entrance Animations */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.in1 { animation: rise .5s .05s var(--ease) both; }
+.in2 { animation: rise .55s .14s var(--ease) both; }
+.in3 { animation: rise .55s .24s var(--ease) both; }
+
+/* Tabular Numbers */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Step Reveal */
+[data-step] {
+  opacity: .22;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+[data-step].on {
+  opacity: 1;
+}
+
+/* Density Support (1..5) */
+html[data-density="1"] .sub,
+html[data-density="1"] .d-detail {
+  display: none !important;
+}
+html[data-density="2"] .d-extra {
+  display: none !important;
+}
+html[data-density="5"] .d-compact {
+  font-size: 92%;
+}

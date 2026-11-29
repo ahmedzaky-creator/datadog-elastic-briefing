@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/dd.css">
+<style>
+  h1.es-h1 {
+    font-size: 42px;
+    margin-top: 8px;
+    letter-spacing: -1.5px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    gap: 18px;
+    margin-top: 14px;
+    height: 492px;
+  }
+  .steps-col {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .formula-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 15px;
+  }
+  .f-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 600 10px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--purple);
+    white-space: nowrap;
+  }
+  .f-head span:last-child {
+    background: var(--purple-ll);
+    border: 1px solid var(--purple-l);
+    padding: 3px 7px;
+    border-radius: 4px;
+  }
+  .f-math {
+    font: 500 12px/1.35 var(--mono);
+    color: var(--ink);
+    margin-top: 6px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+  .f-note {
+    font-size: 11.6px;
+    color: var(--grey);
+    margin-top: 5px;
+    line-height: 1.34;
+  }
+  .total-banner {
+    margin-top: auto;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 11px;
+    padding: 13px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tb-left .tb-k {
+    font: 500 10px/1 var(--mono);
+    color: var(--lav);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .tb-left .tb-m {
+    font-size: 12px;
+    color: rgba(255,255,255,.78);
+    margin-top: 4px;
+  }
+  .tb-val {
+    font-size: 33px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .supp-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .supp-card h3 {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .supp-card p.hint {
+    font-size: 11.5px;
+    color: var(--grey);
+    margin-top: 2px;
+  }
+  table.t {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 11.6px;
+  }
+  table.t th {
+    text-align: left;
+    font: 600 9.5px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--grey);
+    padding: 5px 5px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.t th.r, table.t td.r { text-align: right; font-variant-numeric: tabular-nums; }
+  table.t td {
+    padding: 5px 5px;
+    border-bottom: 1px solid var(--slate-l);
+    color: var(--char);
+  }
+  table.t tr.sub-r td {
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  table.t tr.tot-r td {
+    font-weight: 700;
+    color: var(--purple);
+    background: var(--purple-ll);
+    border-bottom: none;
+  }
+  .alt-note {
+    margin-top: auto;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 11.2px;
+    line-height: 1.35;
+    color: var(--char);
+  }
+</style>
+</head>
+<body data-who="cio,finops,sre,arch" data-foot="SIDE A · ELASTIC FULL-STACK ERU SIZING">
+
+<div class="eyebrow in1">SIDE A · ELASTIC ENTERPRISE PURE LICENSE ($14,000 / ERU)</div>
+<h1 class="es-h1 in2">650 GB/day full-stack = <span class="b">12 ERUs ($168,000/yr).</span></h1>
+
+<div class="layout">
+  <div class="steps-col">
+    <div class="formula-box" data-d="1">
+      <div class="f-head">
+        <span>Step 1 · Hot Tier (7d · 500G Logs + 150G APM)</span>
+        <span>7 Nodes · 448 GB · 7.00 ERU</span>
+      </div>
+      <div class="f-math">650 GB/d × 1.32 × 7d × 2 (HA) = 12,012 GB ÷ 30 = 400.4 GB → 7 × 64 GB</div>
+      <div class="f-note">Generous to Elastic: APM traces are sized for 7 days hot (Datadog includes 15d indexed spans &amp; 15-mo metrics).</div>
+    </div>
+
+    <div class="formula-box" data-d="2">
+      <div class="f-head">
+        <span>Step 2 · Frozen Tier (358d · 500G Logs on S3)</span>
+        <span>2 Nodes · 128 GB · 2.00 ERU</span>
+      </div>
+      <div class="f-math">500 GB/d × 358d × 1 (0 rep) = 179,000 GB ÷ 1,600 = 111.88 GB → 2 × 64 GB</div>
+      <div class="f-note">APM and host metrics are excluded from 358-day frozen storage so Elastic isn't charged for long-term trace archival.</div>
+    </div>
+
+    <div class="formula-box" data-d="3">
+      <div class="f-head">
+        <span>Step 3 · Total Managed RAM → 64 GB ERU Blocks</span>
+        <span>728 GB ÷ 64 = 11.38 → 12 ERUs</span>
+      </div>
+      <div class="f-math">(448 GB Hot + 128 GB Frozen + 152 GB Supporting) ÷ 64 = 11.375 → 12 ERUs</div>
+      <div class="f-note">Elastic licenses total allocated cluster RAM in whole 64 GB Enterprise Resource Units at ~$14,000/ERU/yr.</div>
+    </div>
+
+    <div class="total-banner" data-d="4">
+      <div class="tb-left">
+        <div class="tb-k">Elastic Annual Pure License</div>
+        <div class="tb-m">12 ERUs × $14,000/yr · 21 self-managed nodes (excludes AWS/HW/S3)</div>
+      </div>
+      <div class="tb-val">$168,000/yr</div>
+    </div>
+  </div>
+
+  <div class="supp-card" data-d="2">
+    <h3>Full-Stack Cluster Bill of Materials</h3>
+    <p class="hint">Standard HA supporting nodes required for 650 GB/d logs + APM</p>
+    <table class="t">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Spec</th>
+          <th class="r">RAM</th>
+          <th class="r">ERU</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Hot Data Nodes</td><td>7 × 64 GB</td><td class="r">448 GB</td><td class="r">7.000</td></tr>
+        <tr><td>Frozen Data Nodes</td><td>2 × 64 GB</td><td class="r">128 GB</td><td class="r">2.000</td></tr>
+        <tr class="sub-r"><td colspan="2">Data Tier Subtotal (9 nodes)</td><td class="r">576 GB</td><td class="r">9.000</td></tr>
+        <tr><td>Dedicated Masters</td><td>3 × 16 GB (3-AZ)</td><td class="r">48 GB</td><td class="r">0.750</td></tr>
+        <tr><td>Kibana (HA)</td><td>2 × 8 GB</td><td class="r">16 GB</td><td class="r">0.250</td></tr>
+        <tr><td>Ingest Nodes (HA)</td><td>2 × 8 GB</td><td class="r">16 GB</td><td class="r">0.250</td></tr>
+        <tr><td>Coordinators (HA)</td><td>2 × 16 GB</td><td class="r">32 GB</td><td class="r">0.500</td></tr>
+        <tr><td>APM Server (HA)</td><td>2 × 16 GB</td><td class="r">32 GB</td><td class="r">0.500</td></tr>
+        <tr><td>Fleet Server</td><td>1 × 8 GB</td><td class="r">8 GB</td><td class="r">0.125</td></tr>
+        <tr class="sub-r"><td colspan="2">Supporting Subtotal (12 nodes)</td><td class="r">152 GB</td><td class="r">2.375</td></tr>
+        <tr class="tot-r"><td colspan="2">Licensed Cluster Total (ceil)</td><td class="r">728 GB</td><td class="r">12 ERUs</td></tr>
+      </tbody>
+    </table>
+    <div class="alt-note">
+      <strong>Lean check:</strong> Stripping supporting RAM to 80 GB (or using unrounded exact RAM of 664.3 GB) still lands at <strong>11 ERUs = $154,000/yr</strong>.
+    </div>
+  </div>
+</div>
+
+<script src="../js/dd.js"></script>
+</body>
+</html>

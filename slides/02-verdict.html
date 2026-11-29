@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/dd.css">
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .col {
+    position: relative;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 360px;
+  }
+  .col::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--violet), var(--teal));
+  }
+  .col.warn::before {
+    background: linear-gradient(90deg, var(--amber), var(--pink));
+  }
+  .c-tag {
+    font: 500 10.5px/1 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.55);
+  }
+  .c-title {
+    font-size: 20px;
+    font-weight: 650;
+    color: #fff;
+    margin-top: 8px;
+    letter-spacing: -.4px;
+  }
+  .big-price {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-top: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .big-price.es { color: #E9DEF8; }
+  .big-price.dd { color: var(--teal); }
+  .big-price.parity { color: var(--amber); }
+  .big-sub {
+    font: 500 11px/1.3 var(--mono);
+    color: rgba(255,255,255,.56);
+    margin-top: 5px;
+  }
+  .mini-bars {
+    margin-top: 16px;
+    display: grid;
+    gap: 7px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: rgba(12,5,26,.45);
+    border: 1px solid rgba(255,255,255,.08);
+    font: 400 11px/1.3 var(--mono);
+  }
+  .mb-row {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255,255,255,.8);
+  }
+  .mb-row span:last-child {
+    color: #fff;
+    font-weight: 600;
+  }
+  .c-body {
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: rgba(255,255,255,.74);
+  }
+  .proof {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.09);
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: rgba(255,255,255,.88);
+  }
+  .proof b {
+    font: 600 10px/1 var(--mono);
+    color: var(--teal);
+    letter-spacing: .06em;
+    margin-right: 6px;
+  }
+  .col.warn .proof b { color: var(--amber); }
+
+  .stay {
+    margin-top: 16px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 13px;
+    color: rgba(255,255,255,.78);
+  }
+  .stay-pill {
+    background: var(--purple);
+    color: #fff;
+    font: 600 10px/1 var(--mono);
+    letter-spacing: .07em;
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-transform: uppercase;
+  }
+  .stay strong {
+    color: #fff;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body class="ink" data-who="exec,cio,finops,sre" data-foot="EXECUTIVE VERDICT · FULL-STACK PURE LICENSE">
+
+<div class="eyebrow in1">THE SHORT ANSWER</div>
+<h1 class="in2">Architecture decides <span class="b">the license bill.</span></h1>
+<p class="sub in3">On the exact same 60-host full-stack microservice estate, Datadog is 42% cheaper with selective log indexing, ties Elastic at 50% live indexing, and loses only if you index 100% of noisy logs for a year.</p>
+
+<div class="cols">
+  <!-- Column 1 -->
+  <div class="col" data-d="1">
+    <div class="c-tag">01 · ELASTIC FULL-STACK BASELINE</div>
+    <div class="c-title">Every signal eats cluster RAM</div>
+    <div class="big-price es num" data-count="168000" data-prefix="$" data-suffix="/yr">$168,000/yr</div>
+    <div class="big-sub">12 ERUs × $14,000 · 21 cluster nodes</div>
+    <div class="mini-bars">
+      <div class="mb-row"><span>Hot (650 GB/d, 7d, 2x HA)</span><span>448 GB (7n)</span></div>
+      <div class="mb-row"><span>Frozen (500 GB/d, 358d)</span><span>128 GB (2n)</span></div>
+      <div class="mb-row"><span>Supporting (M/K/I/C/APM/F)</span><span>152 GB (12n)</span></div>
+    </div>
+    <p class="c-body d-compact">APM traces (150 GB/d) and host metrics index into Elasticsearch alongside logs, driving 728 GB of managed RAM (11.38 ERUs rounded to 12).</p>
+    <div class="proof"><b>FLOOR</b> Unrounded exact RAM is still 11 ERUs ($154,000/yr).</div>
+  </div>
+
+  <!-- Column 2 -->
+  <div class="col" data-d="2">
+    <div class="c-tag">02 · DATADOG SMART ARCHITECTURE</div>
+    <div class="c-title">Pooled APM + 20% live logs</div>
+    <div class="big-price dd num" data-count="96645" data-prefix="$" data-suffix="/yr">$96,645/yr</div>
+    <div class="big-sub">42.5% cheaper (-$71,355/yr) at US list</div>
+    <div class="mini-bars">
+      <div class="mb-row"><span>60 Infra Ent + 40 APM Hosts</span><span>$31,440/yr</span></div>
+      <div class="mb-row"><span>100% Log Ingest + S3 Search</span><span>$18,850/yr</span></div>
+      <div class="mb-row"><span>20% 7d Live Log Indexing</span><span>$46,355/yr</span></div>
+    </div>
+    <p class="c-body d-compact">40 APM hosts pool 6,000 GB/mo of trace ingest (covering all 150 GB/d at $0 overage). 100% of logs archive to S3 for 365 days at $0 Datadog fee.</p>
+    <div class="proof"><b>LEAN</b> At 15% live indexing, Datadog drops to $85,056/yr (-49%).</div>
+  </div>
+
+  <!-- Column 3 -->
+  <div class="col warn" data-d="3">
+    <div class="c-tag">03 · PARITY &amp; HONESTY BOUNDARY</div>
+    <div class="c-title">Tied at 50% · Loses at 100%</div>
+    <div class="big-price parity num" data-count="166178" data-prefix="$" data-suffix="/yr">$166,178/yr</div>
+    <div class="big-sub">At 50% live log indexing · 0% discount</div>
+    <div class="mini-bars">
+      <div class="mb-row"><span>50% 7d Indexed + S3 Archive</span><span>$166,178/yr</span></div>
+      <div class="mb-row"><span>Elastic 12-ERU Baseline</span><span>$168,000/yr</span></div>
+      <div class="mb-row"><span>Naive 100% 7d + 358d Flex</span><span>$388,865/yr</span></div>
+    </div>
+    <p class="c-body d-compact">You can index half of all 500 GB/day logs at public list price and match Elastic's license while retiring 21 self-managed nodes.</p>
+    <div class="proof"><b>VERDICT</b> Index 100% in-platform for 365d and Elastic wins ($168k vs $389k).</div>
+  </div>
+</div>
+
+<div class="stay" data-d="4">
+  <span class="stay-pill">Single Use Case</span>
+  <span><strong>60</strong> Linux Hosts</span>
+  <span><strong>40</strong> APM Nodes (150 GB/d traces)</span>
+  <span><strong>500 GB/d</strong> Logs (7d Hot + 358d Cold)</span>
+  <span><strong>0% Discount</strong> · Public List Only</span>
+</div>
+
+<script src="../js/dd.js"></script>
+</body>
+</html>

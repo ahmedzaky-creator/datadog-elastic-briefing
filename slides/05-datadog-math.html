@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/dd.css">
+<style>
+  h1.dd-h1 {
+    font-size: 42px;
+    margin-top: 8px;
+    letter-spacing: -1.5px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.18fr .82fr;
+    gap: 18px;
+    margin-top: 14px;
+    height: 492px;
+  }
+  .sku-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  table.sku {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.sku th {
+    text-align: left;
+    font: 600 9.5px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--grey);
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.sku th.r, table.sku td.r {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  table.sku td {
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--slate-l);
+    color: var(--char);
+    vertical-align: top;
+  }
+  .code {
+    font: 600 9.5px/1 var(--mono);
+    background: var(--purple-ll);
+    color: var(--purple);
+    border: 1px solid var(--purple-l);
+    padding: 2.5px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-left: 6px;
+  }
+  .inc {
+    display: block;
+    font-size: 11px;
+    color: var(--grey);
+    margin-top: 2px;
+  }
+  tr.tot td {
+    background: #E6FBF6;
+    color: #095D4E;
+    font-weight: 700;
+    font-size: 13.5px;
+    border-bottom: none;
+    padding: 9px 8px;
+  }
+  .sku-foot {
+    margin-top: auto;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 11.4px;
+    color: var(--char);
+    line-height: 1.36;
+  }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .pool-box {
+    background: var(--purple-ll);
+    border: 1px solid var(--purple-l);
+    border-radius: 11px;
+    padding: 13px 16px;
+  }
+  .pool-box .k {
+    font: 600 9.5px/1 var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+  .pool-box h3 {
+    font-size: 16px;
+    font-weight: 650;
+    margin-top: 5px;
+    color: var(--ink);
+  }
+  .pool-box p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--char);
+    margin-top: 5px;
+  }
+  .bars-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .bars-box h3 {
+    font-size: 14.5px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .b-item {
+    display: grid;
+    gap: 4px;
+  }
+  .b-top {
+    display: flex;
+    justify-content: space-between;
+    font: 500 11.5px/1.2 var(--sans);
+    color: var(--char);
+  }
+  .b-top b {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .track {
+    height: 11px;
+    background: #E5DFEF;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    border-radius: 6px;
+  }
+  .sim-cta {
+    margin-top: auto;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font: 600 11.5px/1 var(--mono);
+    cursor: pointer;
+    text-align: center;
+    transition: background .15s ease;
+  }
+  .sim-cta:hover { background: var(--purple-d); }
+</style>
+</head>
+<body data-who="cio,finops,sre" data-foot="SIDE B · DATADOG US ANNUAL LIST PRICING">
+
+<div class="eyebrow in1">SIDE B · DATADOG PUBLIC LIST PRICING (DATADOGHQ.COM/PRICING · 0% DISCOUNT)</div>
+<h1 class="dd-h1 in2">Same workload on Datadog: <span class="b">$96,645/yr list (-42%).</span></h1>
+
+<div class="layout">
+  <div class="sku-card" data-d="1">
+    <table class="sku">
+      <thead>
+        <tr>
+          <th>Billing Line &amp; SKU</th>
+          <th>Volume</th>
+          <th class="r">Unit List</th>
+          <th class="r">Annual USD</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Infrastructure Enterprise</strong><span class="code">HOSTS-ENTERP</span>
+            <span class="inc">Includes 15-mo metrics, 600 containers, 12k custom metrics</span>
+          </td>
+          <td>60 × 12 mo</td>
+          <td class="r">$23.00/mo</td>
+          <td class="r"><strong>$16,560</strong></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>APM Distributed Tracing</strong><span class="code">HOSTS-APM</span>
+            <span class="inc">Pools 6,000 GB/mo trace ingest &amp; 40M/mo 15d spans ($0 overage)</span>
+          </td>
+          <td>40 × 12 mo</td>
+          <td class="r">$31.00/mo</td>
+          <td class="r"><strong>$14,880</strong></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>100% Log Ingestion</strong><span class="code">LOG-INGEST</span>
+            <span class="inc">All 500 GB/d parsed, Live Tail, metrics-from-logs, S3 routed</span>
+          </td>
+          <td>182,500 GB</td>
+          <td class="r">$0.10/GB</td>
+          <td class="r"><strong>$18,250</strong></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>20% 7-Day Live Indexing</strong><span class="code">LOGS-7DAY</span>
+            <span class="inc">Errors, warnings, auth &amp; checkout logs (1 KB avg = 36.5B events)</span>
+          </td>
+          <td>36,500M ev</td>
+          <td class="r">$1.27/1M</td>
+          <td class="r"><strong>$46,355</strong></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>365d S3 Archive + Search</strong><span class="code">LOGS-ARCHIVE-SEARCH</span>
+            <span class="inc">$0 archive forwarding license + 1,000 GB/mo direct cold scan</span>
+          </td>
+          <td>12,000 GB</td>
+          <td class="r">$0.05/GB</td>
+          <td class="r"><strong>$600</strong></td>
+        </tr>
+        <tr class="tot">
+          <td colspan="3">Datadog Full-Stack Annual Pure License (20% Live Log Indexing)</td>
+          <td class="r">$96,645/yr</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="sku-foot">
+      <strong>Infra Pro option:</strong> Selecting Infrastructure Pro (<span style="font-family:var(--mono)">HOSTS-PRO</span> at $15/host/mo) lowers this exact total by another $5,760 to <strong>$90,885/yr</strong> ($79,296/yr at 15% log indexing).
+    </div>
+  </div>
+
+  <div class="right-col">
+    <div class="pool-box" data-d="2">
+      <div class="k">WHY APM ADDS $0 TRACE OVERAGE</div>
+      <h3>4,563 GB/mo actual vs. 6,000 GB/mo included</h3>
+      <p>Every <span style="font-family:var(--mono)">HOSTS-APM</span> license includes <strong>150 GB/mo</strong> of ingested spans pooled across the account (40 × 150 = 6,000 GB/mo). Our 150 GB/day trace stream (4,562.5 GB/mo) fits inside the host fee with full-stream RED latency &amp; error metrics.</p>
+    </div>
+
+    <div class="bars-box" data-d="3">
+      <h3>Annual License vs. Elastic ($168,000/yr)</h3>
+
+      <div class="b-item">
+        <div class="b-top"><span>Datadog · 15% Live Logs</span><b>$85,056 (-49%)</b></div>
+        <div class="track"><div class="fill" style="width:50.6%;background:var(--teal)"></div></div>
+      </div>
+
+      <div class="b-item">
+        <div class="b-top"><span>Datadog · 20% Live Logs (Baseline)</span><b>$96,645 (-42%)</b></div>
+        <div class="track"><div class="fill" style="width:57.5%;background:var(--teal-d)"></div></div>
+      </div>
+
+      <div class="b-item">
+        <div class="b-top"><span>Datadog · 50% Live Logs (Parity)</span><b>$166,178 (-1%)</b></div>
+        <div class="track"><div class="fill" style="width:98.9%;background:var(--amber)"></div></div>
+      </div>
+
+      <div class="b-item">
+        <div class="b-top"><span>Elastic · 12 ERUs (21 Nodes)</span><b>$168,000</b></div>
+        <div class="track"><div class="fill" style="width:100%;background:var(--purple)"></div></div>
+      </div>
+
+      <button class="sim-cta" onclick="DD.go(6)">Test Custom Ratios in Live Simulator →</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/dd.js"></script>
+</body>
+</html>

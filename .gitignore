@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+Datadog_vs_Elastic_Licensing_Comparison.pdf
+verify_pricing_model.py

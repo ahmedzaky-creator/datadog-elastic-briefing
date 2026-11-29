@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datadog vs. Elastic — Full-Stack Pure License Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bar: 48px;
+    --p: #632CA6;
+    --pl: #A47CE8;
+    --teal: #2FD3B5;
+    --bg: #140A24;
+    --panel: #1D1233;
+    --line: rgba(255,255,255,.1);
+    --txt: rgba(255,255,255,.86);
+    --dim: rgba(255,255,255,.46);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--txt);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    user-select: none;
+  }
+  body.presenting { --bar: 0px; }
+  body.presenting #bar, body.presenting #prog { display: none; }
+
+  #stage {
+    position: absolute;
+    inset: 0 0 var(--bar) 0;
+    transition: bottom .22s ease;
+    overflow: hidden;
+  }
+  body.notes #stage {
+    bottom: calc(var(--bar) + 32vh);
+  }
+
+  #wrap {
+    position: absolute;
+    width: 1280px;
+    height: 720px;
+    transform-origin: top left;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #120725;
+  }
+
+  iframe#frame {
+    width: 1280px;
+    height: 720px;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+
+  #fade {
+    position: absolute;
+    inset: 0;
+    background: #140A24;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease;
+  }
+  #fade.on { opacity: 1; }
+
+  #canvas {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    pointer-events: none;
+  }
+  body.draw #canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+  }
+
+  #laser {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,60,100,.95) 0%, rgba(255,60,100,.35) 45%, transparent 72%);
+    pointer-events: none;
+    display: none;
+    z-index: 20;
+  }
+  body.laser #laser { display: block; }
+  body.laser #wrap { cursor: none; }
+
+  /* Progress line */
+  #prog {
+    position: fixed;
+    left: 0;
+    bottom: var(--bar);
+    height: 2px;
+    background: var(--pl);
+    transition: width .28s ease;
+    z-index: 40;
+  }
+
+  /* Bottom Bar */
+  #bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--bar);
+    background: #100820;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 8px;
+    font: 500 12px/1 'JetBrains Mono', monospace;
+    z-index: 45;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #fff;
+    margin-right: 6px;
+    cursor: pointer;
+  }
+  .brand::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 3.5px;
+    background: var(--p);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+  }
+  .cta-pill {
+    background: rgba(99,44,166,.35);
+    border: 1px solid rgba(164,124,232,.42);
+    color: #E9DEF8;
+    font: 500 11px/1 'Inter', sans-serif;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+    margin-right: 6px;
+  }
+  .cta-pill:hover {
+    background: rgba(99,44,166,.6);
+    border-color: var(--pl);
+  }
+  .btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--dim);
+    font: inherit;
+    padding: 6px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: color .15s, background .15s, border-color .15s;
+  }
+  .btn:hover {
+    color: var(--txt);
+    background: rgba(255,255,255,.05);
+  }
+  .btn.active {
+    color: #fff;
+    background: rgba(164,124,232,.2);
+    border-color: rgba(164,124,232,.42);
+  }
+  #count {
+    color: var(--txt);
+    min-width: 54px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  #den {
+    color: var(--dim);
+    min-width: 72px;
+    text-align: center;
+  }
+  .sp { flex: 1; }
+  #timer {
+    font-variant-numeric: tabular-nums;
+    color: var(--dim);
+    padding: 6px 8px;
+    cursor: pointer;
+  }
+  #timer.run { color: var(--teal); }
+
+  /* Speaker Notes Drawer */
+  #notes {
+    position: fixed;
+    left: 0; right: 0;
+    bottom: var(--bar);
+    height: 32vh;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    padding: 18px 28px;
+    overflow-y: auto;
+    display: none;
+    z-index: 35;
+  }
+  body.notes #notes { display: block; }
+  #notes h4 {
+    font: 600 11px/1 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--pl);
+    margin-bottom: 10px;
+  }
+  #notes ul {
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    max-width: 1060px;
+  }
+  #notes li {
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: rgba(255,255,255,.86);
+    padding-left: 14px;
+    position: relative;
+  }
+  #notes li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  #notes .src {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font: 400 11px/1.45 'JetBrains Mono', monospace;
+    color: var(--dim);
+  }
+
+  /* Grid Drawer */
+  #grid {
+    position: fixed;
+    inset: 0 0 var(--bar) 0;
+    background: rgba(16,8,32,.96);
+    backdrop-filter: blur(10px);
+    padding: 34px 44px;
+    overflow-y: auto;
+    display: none;
+    z-index: 50;
+  }
+  body.grid #grid { display: block; }
+  .grid-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .g-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: transform .16s ease, border-color .16s ease;
+  }
+  .g-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--pl);
+  }
+  .g-card.cur {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 1px var(--teal);
+  }
+  .g-card .g-num {
+    font: 600 10.5px/1 'JetBrains Mono', monospace;
+    color: var(--pl);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+  }
+  .g-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 8px;
+    color: #fff;
+  }
+  .g-card p {
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: var(--dim);
+    margin-top: 6px;
+  }
+
+  /* Presenter Overlay */
+  #pv {
+    position: fixed;
+    inset: 0 0 var(--bar) 0;
+    background: #110822;
+    display: none;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 22px;
+    padding: 24px 28px;
+    z-index: 48;
+  }
+  body.pv #pv { display: grid; }
+  .pv-left {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pv-label {
+    font: 600 10.5px/1 'JetBrains Mono', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .pv-box {
+    position: relative;
+    background: #1A0E31;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+  .pv-box iframe {
+    width: 1280px;
+    height: 720px;
+    border: 0;
+    transform-origin: top left;
+    pointer-events: none;
+  }
+  .pv-right {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pv-clock {
+    font: 600 28px/1 'JetBrains Mono', monospace;
+    color: var(--teal);
+  }
+
+  /* Shortcuts Modal */
+  #help {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,4,22,.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    place-items: center;
+    z-index: 60;
+  }
+  body.help #help { display: grid; }
+  .help-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    width: 520px;
+  }
+  .help-box h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+  .help-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 20px;
+    font-size: 12.5px;
+    color: var(--txt);
+  }
+  .help-grid kbd {
+    font: 500 11px/1 'JetBrains Mono', monospace;
+    background: rgba(255,255,255,.08);
+    border: 1px solid var(--line);
+    padding: 3px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    color: #E9DEF8;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(29,18,51,.94);
+    border: 1px solid rgba(164,124,232,.4);
+    color: #fff;
+    font: 500 11.5px/1 'JetBrains Mono', monospace;
+    padding: 8px 14px;
+    border-radius: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 70;
+  }
+  #toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="wrap">
+    <iframe id="frame" title="slide"></iframe>
+    <canvas id="canvas" width="1280" height="720"></canvas>
+    <div id="laser"></div>
+    <div id="fade"></div>
+  </div>
+</div>
+
+<div id="prog"></div>
+
+<div id="notes">
+  <h4 id="nTitle">Speaker Notes</h4>
+  <ul id="nList"></ul>
+  <div class="src" id="nSrc"></div>
+</div>
+
+<div id="grid">
+  <div class="grid-wrap" id="gridWrap"></div>
+</div>
+
+<div id="pv">
+  <div class="pv-left">
+    <div class="pv-label">Current Slide</div>
+    <div class="pv-box" id="pvCurBox"><iframe id="pvCur"></iframe></div>
+    <div class="pv-label">Next Slide</div>
+    <div class="pv-box" id="pvNextBox"><iframe id="pvNext"></iframe></div>
+  </div>
+  <div class="pv-right">
+    <div class="pv-clock" id="pvClock">00:00</div>
+    <div class="pv-label" id="pvTitle">Interview Talking Points</div>
+    <ul id="pvNotes" style="list-style:none;display:grid;gap:8px;font-size:13.5px;line-height:1.5;"></ul>
+  </div>
+</div>
+
+<div id="help" onclick="document.body.classList.remove('help')">
+  <div class="help-box" onclick="event.stopPropagation()">
+    <h3>Keyboard &amp; Presenter Shortcuts</h3>
+    <div class="help-grid">
+      <div><kbd>→</kbd> <kbd>Space</kbd> Next slide</div>
+      <div><kbd>←</kbd> Previous slide</div>
+      <div><kbd>Home</kbd> / <kbd>End</kbd> First / Last</div>
+      <div><kbd>G</kbd> Slide grid</div>
+      <div><kbd>N</kbd> Interview notes</div>
+      <div><kbd>P</kbd> Presenter view</div>
+      <div><kbd>L</kbd> Laser pointer</div>
+      <div><kbd>D</kbd> Draw (<kbd>C</kbd> clear)</div>
+      <div><kbd>+</kbd> / <kbd>-</kbd> Density 1–5</div>
+      <div><kbd>T</kbd> Start/pause timer (<kbd>R</kbd> reset)</div>
+      <div><kbd>F</kbd> Fullscreen</div>
+      <div><kbd>H</kbd> Hide bottom bar</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<div id="bar">
+  <div class="brand" onclick="goSlide(1)" title="Back to Slide 1">Competitive briefing</div>
+  <button class="cta-pill" onclick="goSlide(6)">⚡ Live Pricing Simulator (#6) →</button>
+  <button class="btn" id="bPrev" onclick="prev()">←</button>
+  <span id="count">1 / 8</span>
+  <button class="btn" id="bNext" onclick="next()">→</button>
+  <div class="sp"></div>
+  <button class="btn" id="bDenM" onclick="setDensity(density - 1)">-</button>
+  <span id="den">density 3</span>
+  <button class="btn" id="bDenP" onclick="setDensity(density + 1)">+</button>
+  <button class="btn" id="bGrid" onclick="toggleMode('grid')">grid</button>
+  <button class="btn" id="bNotes" onclick="toggleMode('notes')">notes</button>
+  <button class="btn" id="bPv" onclick="toggleMode('pv')">presenter</button>
+  <button class="btn" id="bLaser" onclick="toggleMode('laser')">laser</button>
+  <button class="btn" id="bDraw" onclick="toggleMode('draw')">draw</button>
+  <span id="timer" onclick="toggleTimer()" title="Click to start/pause timer (R to reset)">00:00</span>
+  <button class="btn" id="bFs" onclick="toggleFs()" title="Fullscreen">⤢</button>
+  <button class="btn" id="bHelp" onclick="toggleMode('help')" title="Shortcuts">?</button>
+</div>
+
+<script>
+const SLIDES = [
+  {
+    file: '01-title.html',
+    title: 'Title · Full-Stack Pure License Comparison',
+    summary: 'One workload: 60 hosts, 40 APM nodes, 500 GB/d logs + 150 GB/d traces & metrics, 1-year retention.',
+    notes: [
+      'Frame the question directly: looking strictly at annual pure software licensing (zero AWS compute, zero S3 disk, zero SRE headcount, zero discounts), can Datadog beat Elastic on full-stack observability?',
+      'Anchor on one realistic microservice workload: 60 production Linux hosts (600 containers), 40 of them running APM-instrumented services, emitting 500 GB/day of logs (7 days hot + 358 days cold) plus 150 GB/day of APM traces and metrics.',
+      'Lead with honesty: if you index 100% of noisy logs for 365 days inside Datadog, Datadog loses. When you use Datadog as designed, Datadog is 42% cheaper ($96.6k vs $168k) and stays cheaper all the way up to 50% live log indexing.'
+    ],
+    src: 'Sources: datadoghq.com/pricing/ (US Annual List) · docs.datadoghq.com · Elastic Official On-Prem ERU Sizing Ratios'
+  },
+  {
+    file: '02-verdict.html',
+    title: 'Executive Verdict · Three Concrete Numbers',
+    summary: 'Elastic $168,000/yr (12 ERUs) vs Datadog $96,645/yr (20% indexed) vs $166,178/yr (50% parity).',
+    notes: [
+      'Elastic Full-Stack Baseline = $168,000/yr (12 ERUs at $14k/ERU across 21 cluster instances). Even unrounded exact RAM is 11 ERUs ($154,000/yr).',
+      'Datadog Production Architecture (20% 7d live indexing + 100% ingest + 365d S3 Archive) = $96,645/yr at public list price — $71,355/yr (42.5%) cheaper than Elastic.',
+      'Near-Parity Crossover (50% 7d live indexing) = $166,178/yr — practically identical license spend ($1,822 under Elastic) while indexing half of all logs and running zero Elasticsearch nodes.'
+    ],
+    src: 'All figures exclude infrastructure, S3 bucket storage, DR, and engineering labor.'
+  },
+  {
+    file: '03-hub.html',
+    title: 'Six Cost Drivers · Click a Card to Jump',
+    summary: 'Interactive hub comparing Elastic ERU mechanics against Datadog host allowances and Logging without Limits.',
+    notes: [
+      'Click any card to jump directly to the underlying math or interactive calculator during Q&A.',
+      'Cards 01 & 02 explain Elastic: APM spans and metrics hit the same 1.32x expansion and 2x HA hot storage pool as logs, plus full-stack requires 12 supporting instances (152 GB RAM).',
+      'Cards 03 & 04 explain Datadog: 40 APM hosts pool 6,000 GB/month of included trace ingestion (covering all 150 GB/day = 4,563 GB/month at $0 overage), while Logs decouple $0.10/GB ingestion from $1.27/M live indexing.',
+      'Cards 05 & 06 cover the 50% parity crossover and the exact scenarios where Elastic wins.'
+    ],
+    src: 'Interactive Hub (#3) · Click any card to inspect the step-by-step math or open the live simulator.'
+  },
+  {
+    file: '04-elastic-math.html',
+    title: 'Side A · Elastic Full-Stack ERU Math',
+    summary: 'Step-by-step: 12,012 GB Hot (7 nodes) + 179,000 GB Frozen (2 nodes) + 152 GB Supporting = 728 GB -> 12 ERUs.',
+    notes: [
+      'Hot tier: (500 GB logs + 150 GB APM/metrics) × 1.32 expansion × 7 days × 2 HA = 12,012 GB. Divided by 1:30 = 400.4 GB exact RAM -> 7 × 64 GB hot nodes (448 GB). Note we generously keep APM at 7 days hot even though Datadog gives 15 days.',
+      'Frozen tier: Only the 500 GB/day logs go to 358-day frozen (500 × 358 = 179,000 GB). Divided by 1:1600 = 111.875 GB exact RAM -> 2 × 64 GB frozen nodes (128 GB).',
+      'Supporting nodes (standard HA rules): 3×16G Masters (48G) + 2×8G Kibana (16G) + 2×8G Ingest (16G) + 2×16G Coord (32G) + 2×16G APM Server (32G) + 1×8G Fleet (8G) = 152 GB.',
+      'Total RAM = 448 + 128 + 152 = 728 GB. 728 ÷ 64 = 11.375 -> rounds up to 12 ERUs × $14,000 = $168,000/yr (lean 80G supporting = 11 ERUs = $154,000/yr).'
+    ],
+    src: 'Formula: Hot (DI × 1.32 × 7 × 2 ÷ 30) + Frozen (500 × 358 ÷ 1600) + Supporting RAM ÷ 64 GB/ERU × $14,000.'
+  },
+  {
+    file: '05-datadog-math.html',
+    title: 'Side B · Datadog Full-Stack SKU Math',
+    summary: 'Step-by-step: $16,560 Infra Ent + $14,880 APM + $18,250 Ingest + $46,355 Index (20%) + $600 Search = $96,645/yr.',
+    notes: [
+      'Infra Enterprise: 60 hosts × $23/mo × 12 = $16,560/yr. Includes 15-month host/container metrics, 600 containers, 12,000 custom metrics, and Watchdog AI. (Infra Pro at $15/mo would be $10,800/yr.)',
+      'APM: 40 hosts × $31/mo × 12 = $14,880/yr. Pools 40 × 150 GB = 6,000 GB/month of ingested spans (actual 150 GB/d = 4,562.5 GB/mo -> $0 trace ingest overage) plus 40M/month 15-day indexed spans and full-stream RED metrics.',
+      'Logs: 100% ingestion (182,500 GB × $0.10 = $18,250/yr) + $0 S3 Archive license + 1 TB/mo Archive Search ($600/yr) + 20% 7-day Standard Indexing (36,500M × $1.27 = $46,355/yr) = $96,645/yr total.',
+      'At 15% indexing, Datadog drops to $85,056/yr (49% cheaper than Elastic).'
+    ],
+    src: 'SKUs (datadoghq.com/pricing/ US Annual): HOSTS-ENTERP $23 · HOSTS-APM $31 · LOG-INGEST $0.10 · LOGS-7DAY $1.27 · LOGS-ARCHIVE-SEARCH $0.05.'
+  },
+  {
+    file: '06-calculator.html',
+    title: 'Interactive Full-Stack Pricing Simulator',
+    summary: 'Adjust log volume, APM volume, host counts, live indexing %, event size, and Elastic support profile live.',
+    notes: [
+      'Use the four preset buttons at the top during the interview to jump cleanly between 15% Lean ($85.1k), 20% Recommended ($96.6k), 50% Parity ($166.2k), and 100% Naive Flex ($388.9k).',
+      'Notice the honesty built into the simulator: if you drag APM & Metrics above 197 GB/day (6,000 GB/mo on 40 APM hosts), Datadog automatically charges $0.10/GB span overage — and Elastic simultaneously scales its hot tier.',
+      'Toggle Elastic from Full Prod Support (12 ERUs / $168k) to Lean Support (11 ERUs / $154k): Datadog still saves $57k/yr at 20% indexing and breaks even at 45% indexing.'
+    ],
+    src: 'Live client-side model matching verify_fullstack_model.py to the cent.'
+  },
+  {
+    file: '07-tradeoffs.html',
+    title: 'Neutral Boundaries · Where Each Vendor Wins',
+    summary: 'Unbiased engineering matrix: selective indexing & pooled APM vs 365-day live aggregations & sub-1KB logs.',
+    notes: [
+      'In a Datadog interview, naming the exact boundary where Elastic wins proves you are a trusted advisor rather than a brochure reader.',
+      'Datadog wins up to 50% live log indexing ($85k–$166k vs $168k) and whenever microservice APM volume fits inside pooled host allowances.',
+      'Elastic wins on pure license if regulations require 100% of logs to stay live-aggregatable for 365 days with zero rehydration ($168k vs $389k), or when logs average 300–500 bytes at high indexing rates.',
+      'Be ready on cold queries: direct Archive Search ($0.05/GB) handles compliance lookups cheaply; a full 7-day 3.5 TB rehydration event adds ~$3,626 ($70 scan + $3,556 re-index at 80% unindexed).'
+    ],
+    src: 'Sources: docs.datadoghq.com/logs/explorer/archive_search/ · docs.datadoghq.com/logs/log_configuration/rehydrating/'
+  },
+  {
+    file: '08-takeaway.html',
+    title: '60-Second Interview Script & Primary Sources',
+    summary: 'Verbatim interview answer plus audited SKU table for Datadog and Elastic.',
+    notes: [
+      'Deliver the 3-part structure calmly: (1) Acknowledge that 100% 365-day in-platform log indexing makes Datadog 2.3x pricier ($389k vs $168k). (2) Show that on a real 60-host / 40-APM / 500 GB/d logs + 150 GB/d APM workload, Datadog is $96.6k/yr at 20% indexing (42% cheaper) because APM trace ingestion is pooled on hosts and S3 archiving is $0.',
+      '(3) Close with the killer parity fact: a customer can index 50% of all logs at full public list price ($166.2k vs $168k) and tie Elastic on pure license while retiring 21 self-managed cluster nodes.'
+    ],
+    src: 'Verified against datadoghq.com/pricing/ (US Annual) and Elastic Enterprise sizing formulas.'
+  }
+];
+
+let idx = 0; // 0-based
+let curStep = 0;
+let maxSteps = 0;
+let density = 3;
+let timerSec = 0;
+let timerInt = null;
+
+const stage = document.getElementById('stage');
+const wrap = document.getElementById('wrap');
+const frame = document.getElementById('frame');
+const fade = document.getElementById('fade');
+const prog = document.getElementById('prog');
+const countEl = document.getElementById('count');
+const denEl = document.getElementById('den');
+const toastEl = document.getElementById('toast');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const laser = document.getElementById('laser');
+
+function fit() {
+  const r = stage.getBoundingClientRect();
+  const padX = 36, padY = 28;
+  const availW = Math.max(320, r.width - padX * 2);
+  const availH = Math.max(180, r.height - padY * 2);
+  const s = Math.min(availW / 1280, availH / 720);
+  const w = 1280 * s, h = 720 * s;
+  wrap.style.transform = `scale(${s.toFixed(4)})`;
+  wrap.style.left = `${((r.width - w) / 2).toFixed(1)}px`;
+  wrap.style.top = `${((r.height - h) / 2).toFixed(1)}px`;
+
+  ['pvCurBox', 'pvNextBox'].forEach(id => {
+    const box = document.getElementById(id);
+    const ifr = box ? box.querySelector('iframe') : null;
+    if (box && ifr && box.clientWidth > 0) {
+      ifr.style.transform = `scale(${(box.clientWidth / 1280).toFixed(4)})`;
+    }
+  });
+}
+
+window.addEventListener('resize', fit);
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove('on'), 1300);
+}
+
+function parseHash() {
+  const raw = (location.hash || '').replace(/^#/, '').trim();
+  const n = parseInt(raw, 10);
+  if (!isNaN(n) && n >= 1 && n <= SLIDES.length) return n - 1;
+  return 0;
+}
+
+function updateMeta() {
+  const s = SLIDES[idx];
+  countEl.textContent = `${idx + 1} / ${SLIDES.length}`;
+  prog.style.width = `${(((idx + 1) / SLIDES.length) * 100).toFixed(2)}%`;
+
+  document.getElementById('nTitle').textContent = `Slide ${idx + 1} · ${s.title}`;
+  const nList = document.getElementById('nList');
+  nList.innerHTML = s.notes.map(t => `<li>${t}</li>`).join('');
+  document.getElementById('nSrc').textContent = s.src;
+
+  document.getElementById('pvTitle').textContent = `Slide ${idx + 1} · ${s.title}`;
+  document.getElementById('pvNotes').innerHTML = s.notes.map(t => `<li style="color:rgba(255,255,255,.86)">› ${t}</li>`).join('');
+
+  if (document.body.classList.contains('pv')) {
+    document.getElementById('pvCur').src = 'slides/' + s.file;
+    const nextS = SLIDES[Math.min(SLIDES.length - 1, idx + 1)];
+    document.getElementById('pvNext').src = 'slides/' + nextS.file;
+    setTimeout(fit, 40);
+  }
+
+  document.querySelectorAll('.g-card').forEach((c, i) => {
+    c.classList.toggle('cur', i === idx);
+  });
+}
+
+function loadSlide(newIdx, updateHash = true) {
+  newIdx = Math.max(0, Math.min(SLIDES.length - 1, newIdx));
+  idx = newIdx;
+  curStep = 0;
+  maxSteps = 0;
+  ctx.clearRect(0, 0, 1280, 720);
+
+  if (updateHash) {
+    const targetHash = '#' + (idx + 1);
+    if (location.hash !== targetHash) {
+      history.replaceState(null, '', targetHash);
+    }
+  }
+
+  fade.classList.add('on');
+  setTimeout(() => {
+    frame.src = 'slides/' + SLIDES[idx].file;
+    updateMeta();
+  }, 90);
+}
+
+frame.addEventListener('load', () => {
+  fade.classList.remove('on');
+  if (frame.contentWindow) {
+    frame.contentWindow.postMessage({ type: 'density', v: density }, '*');
+  }
+});
+
+function goSlide(oneBased) {
+  document.body.classList.remove('grid');
+  document.getElementById('bGrid').classList.remove('active');
+  loadSlide(oneBased - 1, true);
+}
+
+function next() {
+  if (curStep < maxSteps) {
+    curStep++;
+    frame.contentWindow && frame.contentWindow.postMessage({ type: 'step', i: curStep }, '*');
+    return;
+  }
+  if (idx < SLIDES.length - 1) loadSlide(idx + 1, true);
+}
+
+function prev() {
+  if (curStep > 0) {
+    curStep--;
+    frame.contentWindow && frame.contentWindow.postMessage({ type: 'step', i: curStep }, '*');
+    return;
+  }
+  if (idx > 0) loadSlide(idx - 1, true);
+}
+
+function setDensity(v) {
+  density = Math.max(1, Math.min(5, v));
+  denEl.textContent = 'density ' + density;
+  frame.contentWindow && frame.contentWindow.postMessage({ type: 'density', v: density }, '*');
+  showToast('density ' + density);
+}
+
+function toggleMode(mode) {
+  const on = document.body.classList.toggle(mode);
+  const map = { grid: 'bGrid', notes: 'bNotes', pv: 'bPv', laser: 'bLaser', draw: 'bDraw', help: 'bHelp' };
+  if (map[mode]) document.getElementById(map[mode]).classList.toggle('active', on);
+  if (mode === 'pv' && on) updateMeta();
+  setTimeout(fit, 30);
+}
+
+function toggleTimer() {
+  const el = document.getElementById('timer');
+  if (timerInt) {
+    clearInterval(timerInt);
+    timerInt = null;
+    el.classList.remove('run');
+  } else {
+    el.classList.add('run');
+    timerInt = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      el.textContent = `${m}:${s}`;
+      document.getElementById('pvClock').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInt);
+  timerInt = null;
+  timerSec = 0;
+  const el = document.getElementById('timer');
+  el.classList.remove('run');
+  el.textContent = '00:00';
+  document.getElementById('pvClock').textContent = '00:00';
+  showToast('timer reset');
+}
+
+function toggleFs() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function handleKey(key) {
+  if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') next();
+  else if (key === 'ArrowLeft' || key === 'PageUp') prev();
+  else if (key === 'Home') loadSlide(0, true);
+  else if (key === 'End') loadSlide(SLIDES.length - 1, true);
+  else if (key === 'g' || key === 'G') toggleMode('grid');
+  else if (key === 'n' || key === 'N') toggleMode('notes');
+  else if (key === 'p' || key === 'P') toggleMode('pv');
+  else if (key === 'l' || key === 'L') toggleMode('laser');
+  else if (key === 'd' || key === 'D') toggleMode('draw');
+  else if (key === 'c' || key === 'C') { ctx.clearRect(0, 0, 1280, 720); showToast('canvas cleared'); }
+  else if (key === 't' || key === 'T') toggleTimer();
+  else if (key === 'r' || key === 'R') resetTimer();
+  else if (key === '+' || key === '=') setDensity(density + 1);
+  else if (key === '-' || key === '_') setDensity(density - 1);
+  else if (key === 'f' || key === 'F') toggleFs();
+  else if (key === 'h' || key === 'H') { document.body.classList.toggle('presenting'); setTimeout(fit, 30); }
+  else if (key === '?') toggleMode('help');
+  else if (key === 'Escape') {
+    ['grid', 'pv', 'help', 'draw', 'laser', 'presenting'].forEach(m => document.body.classList.remove(m));
+    ['bGrid', 'bPv', 'bHelp', 'bDraw', 'bLaser'].forEach(id => document.getElementById(id).classList.remove('active'));
+    setTimeout(fit, 30);
+  }
+}
+
+window.addEventListener('keydown', e => {
+  const forwardKeys = [
+    'ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp', 'Home', 'End',
+    'g', 'G', 'n', 'N', 'p', 'P', 'l', 'L', 'd', 'D', 'c', 'C',
+    't', 'T', 'r', 'R', '+', '=', '-', '_', 'f', 'F', 'h', 'H', '?', 'Escape'
+  ];
+  if (forwardKeys.includes(e.key)) {
+    e.preventDefault();
+    handleKey(e.key);
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const target = parseHash();
+  if (target !== idx) loadSlide(target, false);
+});
+
+window.addEventListener('message', e => {
+  const m = e.data || {};
+  if (m.type === 'ready') {
+    maxSteps = m.steps || 0;
+  } else if (m.type === 'key') {
+    handleKey(m.key);
+  } else if (m.type === 'goto') {
+    if (typeof m.target === 'number') {
+      goSlide(m.target);
+    } else if (typeof m.target === 'string') {
+      const found = SLIDES.findIndex(s => s.file === m.target);
+      if (found >= 0) goSlide(found + 1);
+    }
+  }
+});
+
+// Laser & Draw handlers
+wrap.addEventListener('mousemove', e => {
+  const rect = wrap.getBoundingClientRect();
+  const scale = rect.width / 1280;
+  const x = (e.clientX - rect.left) / scale;
+  const y = (e.clientY - rect.top) / scale;
+  laser.style.left = x + 'px';
+  laser.style.top = y + 'px';
+  if (drawing) {
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  }
+});
+let drawing = false;
+canvas.addEventListener('mousedown', e => {
+  if (!document.body.classList.contains('draw')) return;
+  drawing = true;
+  const rect = wrap.getBoundingClientRect();
+  const scale = rect.width / 1280;
+  ctx.strokeStyle = '#2FD3B5';
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo((e.clientX - rect.left) / scale, (e.clientY - rect.top) / scale);
+});
+window.addEventListener('mouseup', () => { drawing = false; });
+
+// Build Grid Thumbnails
+const gridWrap = document.getElementById('gridWrap');
+gridWrap.innerHTML = SLIDES.map((s, i) => `
+  <div class="g-card" onclick="goSlide(${i + 1})">
+    <div class="g-num">0${i + 1} · SLIDE</div>
+    <h3>${s.title}</h3>
+    <p>${s.summary}</p>
+  </div>
+`).join('');
+
+fit();
+loadSlide(parseHash(), true);
+</script>
+</body>
+</html>

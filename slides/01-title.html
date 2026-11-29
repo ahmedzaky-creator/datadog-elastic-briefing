@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/dd.css">
+<style>
+  #dots {
+    position: absolute;
+    right: 0; top: 0;
+    width: 660px; height: 720px;
+    pointer-events: none;
+  }
+  #hero {
+    position: absolute;
+    right: 42px; top: 72px;
+    width: 540px; height: 540px;
+    pointer-events: none;
+  }
+  .left {
+    position: relative;
+    z-index: 3;
+    max-width: 650px;
+    margin-top: 8px;
+  }
+  h1.hero-h1 {
+    font-size: 72px;
+    line-height: .97;
+    letter-spacing: -3.1px;
+    margin-top: 86px;
+    font-weight: 700;
+  }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 1.52;
+    color: rgba(255,255,255,.76);
+    max-width: 580px;
+  }
+  .hero-sub strong {
+    color: #fff;
+    font-weight: 600;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .disc {
+    position: absolute;
+    left: 72px;
+    bottom: 56px;
+    font: 400 11.5px/1 var(--mono);
+    color: rgba(255,255,255,.46);
+  }
+  @keyframes floatA {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  .f-base { animation: rise .7s .18s var(--ease) both; }
+  .f-a { animation: floatA 4.8s ease-in-out infinite; }
+  .f-b { animation: floatB 5.6s .6s ease-in-out infinite; }
+</style>
+</head>
+<body class="ink" data-foot="FULL-STACK PRICING BRIEFING · PURE LICENSE ONLY · 2026">
+
+<svg id="dots" viewBox="0 0 660 720"></svg>
+
+<svg id="hero" class="f-base" viewBox="0 0 540 540" fill="none">
+  <!-- Base Isometric Platform (Unified Workload) -->
+  <g transform="translate(30, 60)">
+    <!-- Shadow -->
+    <polygon points="240,395 450,285 240,175 30,285" fill="rgba(0,0,0,0.34)"/>
+    <!-- Base Slab Top -->
+    <polygon points="240,355 450,245 240,135 30,245" fill="#7D4BC3"/>
+    <!-- Base Slab Left -->
+    <polygon points="30,245 240,355 240,388 30,278" fill="#59289E"/>
+    <!-- Base Slab Right -->
+    <polygon points="450,245 240,355 240,388 450,278" fill="#431B7A"/>
+
+    <!-- Server rack teeth along bottom-left edge -->
+    <g fill="#382554" stroke="rgba(255,255,255,0.12)" stroke-width="1">
+      <polygon points="44,292 70,306 52,316 26,302"/>
+      <polygon points="78,310 104,324 86,334 60,320"/>
+      <polygon points="112,328 138,342 120,352 94,338"/>
+      <polygon points="146,346 172,360 154,370 128,356"/>
+      <polygon points="180,364 206,378 188,388 162,374"/>
+    </g>
+
+    <!-- Cube 1: 60 Infra + 40 APM Hosts -->
+    <g class="f-a">
+      <polygon points="175,212 235,180 175,148 115,180" fill="#2FD3B5"/>
+      <polygon points="115,180 175,212 175,264 115,232" fill="#189E86"/>
+      <polygon points="235,180 175,212 175,264 235,232" fill="#0F7563"/>
+      <text x="175" y="132" text-anchor="middle" fill="#E6FBF6" font-family="JetBrains Mono" font-size="11" font-weight="600">60 HOSTS · 40 APM</text>
+    </g>
+
+    <!-- Cube 2: 500 GB/d Logs + 150 GB/d Traces -->
+    <g class="f-b">
+      <polygon points="295,244 365,207 295,170 225,207" fill="rgba(233,222,248,0.92)"/>
+      <polygon points="225,207 295,244 295,302 225,265" fill="rgba(164,124,232,0.78)"/>
+      <polygon points="365,207 295,244 295,302 365,265" fill="rgba(116,72,190,0.82)"/>
+      <text x="298" y="154" text-anchor="middle" fill="#E9DEF8" font-family="JetBrains Mono" font-size="11" font-weight="600">500 GB/D LOGS + 150 GB/D APM</text>
+    </g>
+
+    <!-- Price Callout Pill on Platform -->
+    <g transform="translate(116, 398)">
+      <rect x="0" y="0" width="248" height="38" rx="8" fill="rgba(20,10,36,0.85)" stroke="rgba(164,124,232,0.45)"/>
+      <text x="124" y="23" text-anchor="middle" fill="#2FD3B5" font-family="JetBrains Mono" font-size="12" font-weight="600">$96.6k DD  vs  $168.0k ES</text>
+    </g>
+  </g>
+</svg>
+
+<div class="left">
+  <div class="eyebrow in1">OBSERVABILITY · LOGS + INFRA + APM · PURE LICENSE</div>
+  <h1 class="hero-h1 in2">
+    One workload.<br>
+    <span class="b">Two pricing models.</span><br>
+    Real list math.
+  </h1>
+  <p class="hero-sub in3">
+    A neutral, evidence-backed pure-license comparison on <strong>60 hosts</strong>, <strong>40 APM nodes</strong>, and <strong>500 GB/day of logs + 150 GB/day of APM traces &amp; metrics</strong> retained for 1 year.
+  </p>
+  <div class="chips in3">
+    <span class="chip">650 GB/DAY TELEMETRY</span>
+    <span class="chip">7D HOT + 358D ARCHIVE</span>
+    <span class="chip">0% DISCOUNT · PUBLIC LIST</span>
+  </div>
+</div>
+
+<div class="disc">Pure software license comparison · excludes cloud compute, S3 storage, DR, and engineering headcount</div>
+
+<script src="../js/dd.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    DD.dots(document.getElementById('dots'), 15, 16);
+  });
+</script>
+</body>
+</html>

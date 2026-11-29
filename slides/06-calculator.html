@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/dd.css">
+<style>
+  h1.calc-h1 {
+    font-size: 38px;
+    margin-top: 8px;
+    letter-spacing: -1.3px;
+  }
+  .presets {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .p-btn {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 7px 12px;
+    font: 600 11px/1 var(--mono);
+    color: var(--char);
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .p-btn:hover { border-color: var(--lav); }
+  .p-btn.active {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 18px;
+    margin-top: 14px;
+    height: 472px;
+  }
+  .ctrl-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .s-row {
+    display: grid;
+    gap: 4px;
+  }
+  .s-lbl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .s-lbl span.v {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--purple);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--purple);
+    cursor: pointer;
+    height: 6px;
+  }
+  .tog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--slate-l);
+  }
+  .tog-box label {
+    display: block;
+    font: 600 9.5px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--grey);
+    margin-bottom: 5px;
+  }
+  .seg {
+    display: flex;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 6px 4px;
+    font: 600 10.5px/1 var(--mono);
+    color: var(--grey);
+    cursor: pointer;
+  }
+  .seg button.on {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .out-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .verdict-pill {
+    border-radius: 9px;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .verdict-pill.dd-win {
+    background: var(--teal-ll);
+    border: 1px solid #9BE8D8;
+    color: #085A4C;
+  }
+  .verdict-pill.tie {
+    background: var(--amber-ll);
+    border: 1px solid #F5DC93;
+    color: #7A5000;
+  }
+  .verdict-pill.es-win {
+    background: var(--pink-ll);
+    border: 1px solid #F5BFD0;
+    color: #8C1B3D;
+  }
+  .vp-title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .vp-sub {
+    font-size: 11.5px;
+    margin-top: 2px;
+    opacity: .88;
+  }
+  .vp-delta {
+    font: 700 20px/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .comp-bars {
+    margin-top: 14px;
+    display: grid;
+    gap: 12px;
+  }
+  .cb {
+    display: grid;
+    gap: 5px;
+  }
+  .cb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cb-name {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .cb-val {
+    font: 700 22px/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .cb-track {
+    height: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .cb-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width .2s var(--ease);
+  }
+
+  .receipts {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font: 400 11px/1.5 var(--mono);
+  }
+  .rc h4 {
+    font: 600 10px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--grey);
+    margin-bottom: 5px;
+  }
+  .rc-line {
+    display: flex;
+    justify-content: space-between;
+    color: var(--char);
+  }
+  .rc-line b { color: var(--ink); }
+</style>
+</head>
+<body class="soft" data-who="cio,finops,sre" data-foot="INTERACTIVE FULL-STACK SIMULATOR · PUBLIC LIST RATES">
+
+<div class="eyebrow in1">INTERACTIVE MODEL · ADJUST ANY ASSUMPTION LIVE</div>
+<h1 class="calc-h1 in2">Slide the inputs. <span class="b">Watch the break-even move.</span></h1>
+
+<div class="presets in3">
+  <button class="p-btn" id="pre15" onclick="applyPreset('lean')">15% Lean ($85.1k vs $168k)</button>
+  <button class="p-btn active" id="pre20" onclick="applyPreset('prod')">20% Recommended ($96.6k vs $168k)</button>
+  <button class="p-btn" id="pre50" onclick="applyPreset('parity')">50% Parity ($166.2k vs $168k)</button>
+  <button class="p-btn" id="pre100" onclick="applyPreset('naive')">100% + 358d Flex ($388.9k vs $168k)</button>
+</div>
+
+<div class="calc-grid">
+  <!-- Controls -->
+  <div class="ctrl-panel">
+    <div class="s-row">
+      <div class="s-lbl"><span>Daily Logs Volume (7d Hot + 358d Cold)</span><span class="v" id="vLogs">500 GB/day</span></div>
+      <input type="range" id="sLogs" min="100" max="1000" step="50" value="500" oninput="clearActivePreset(); recalc()">
+    </div>
+
+    <div class="s-row">
+      <div class="s-lbl"><span>Daily APM Traces &amp; Host Metrics</span><span class="v" id="vApmGb">150 GB/day</span></div>
+      <input type="range" id="sApmGb" min="25" max="300" step="25" value="150" oninput="clearActivePreset(); recalc()">
+    </div>
+
+    <div class="s-row">
+      <div class="s-lbl"><span>Infrastructure Hosts</span><span class="v" id="vInfra">60 hosts</span></div>
+      <input type="range" id="sInfra" min="20" max="150" step="10" value="60" oninput="clearActivePreset(); recalc()">
+    </div>
+
+    <div class="s-row">
+      <div class="s-lbl"><span>APM-Instrumented Hosts (150 GB/mo pool each)</span><span class="v" id="vApmH">40 APM hosts</span></div>
+      <input type="range" id="sApmH" min="10" max="150" step="5" value="40" oninput="clearActivePreset(); recalc()">
+    </div>
+
+    <div class="s-row">
+      <div class="s-lbl"><span>Datadog 7-Day Live Log Indexing %</span><span class="v" id="vIdx">20% indexed</span></div>
+      <input type="range" id="sIdx" min="5" max="100" step="5" value="20" oninput="clearActivePreset(); recalc()">
+    </div>
+
+    <div class="tog-grid">
+      <div class="tog-box">
+        <label>Avg Log Event Size</label>
+        <div class="seg" id="segSize">
+          <button onclick="setOpt('size', 512, this)">500 B</button>
+          <button class="on" onclick="setOpt('size', 1024, this)">1 KB</button>
+          <button onclick="setOpt('size', 2048, this)">2 KB</button>
+        </div>
+      </div>
+      <div class="tog-box">
+        <label>Datadog 358d Cold Tier</label>
+        <div class="seg" id="segCold">
+          <button class="on" onclick="setOpt('cold', 's3', this)">S3 Archive</button>
+          <button onclick="setOpt('cold', 'flex', this)">Flex Logs</button>
+        </div>
+      </div>
+      <div class="tog-box">
+        <label>Datadog Infra Tier</label>
+        <div class="seg" id="segInf">
+          <button onclick="setOpt('inf', 15, this)">Pro $15</button>
+          <button class="on" onclick="setOpt('inf', 23, this)">Ent $23</button>
+        </div>
+      </div>
+      <div class="tog-box">
+        <label>Elastic Supporting Stack</label>
+        <div class="seg" id="segEs">
+          <button class="on" onclick="setOpt('es', 152, this)">Prod 152G</button>
+          <button onclick="setOpt('es', 80, this)">Lean 80G</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Results -->
+  <div class="out-panel">
+    <div class="verdict-pill dd-win" id="vBanner">
+      <div>
+        <div class="vp-title" id="vTitle">Datadog is 42.5% cheaper on pure license</div>
+        <div class="vp-sub" id="vSub">Break-even at current settings: 50.8% live log indexing</div>
+      </div>
+      <div class="vp-delta" id="vDelta">-$71,355/yr</div>
+    </div>
+
+    <div class="comp-bars">
+      <div class="cb">
+        <div class="cb-head">
+          <span class="cb-name" id="ddBarLbl">Datadog Full-Stack (Annual List)</span>
+          <span class="cb-val" id="ddTotal" style="color:var(--teal-d)">$96,645/yr</span>
+        </div>
+        <div class="cb-track"><div class="cb-fill" id="ddFill" style="width:57.5%;background:var(--teal)"></div></div>
+      </div>
+
+      <div class="cb">
+        <div class="cb-head">
+          <span class="cb-name" id="esBarLbl">Elastic Enterprise (12 ERUs · 21 Nodes)</span>
+          <span class="cb-val" id="esTotal" style="color:var(--purple)">$168,000/yr</span>
+        </div>
+        <div class="cb-track"><div class="cb-fill" id="esFill" style="width:100%;background:var(--purple)"></div></div>
+      </div>
+    </div>
+
+    <div class="receipts">
+      <div class="rc">
+        <h4>Datadog Line Items</h4>
+        <div class="rc-line"><span>Infra + APM Hosts</span><b id="rDdHosts">$31,440</b></div>
+        <div class="rc-line"><span>APM Span Overage</span><b id="rDdApmOv">$0</b></div>
+        <div class="rc-line"><span>Log Ingest ($0.10/GB)</span><b id="rDdIng">$18,250</b></div>
+        <div class="rc-line"><span>7d Standard Indexing</span><b id="rDdIdx">$46,355</b></div>
+        <div class="rc-line"><span id="rDdColdLbl">S3 Archive + 1TB Scan</span><b id="rDdCold">$600</b></div>
+      </div>
+      <div class="rc">
+        <h4>Elastic ERU Breakdown</h4>
+        <div class="rc-line"><span>Hot Tier (7d, 2x HA)</span><b id="rEsHot">7n · 448 GB</b></div>
+        <div class="rc-line"><span>Frozen Tier (358d)</span><b id="rEsFrz">2n · 128 GB</b></div>
+        <div class="rc-line"><span>Supporting Nodes</span><b id="rEsSup">152 GB</b></div>
+        <div class="rc-line"><span>Total Managed RAM</span><b id="rEsRam">728 GB</b></div>
+        <div class="rc-line"><span>Licensed ERUs ($14k)</span><b id="rEsEru">12 ERUs</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/dd.js"></script>
+<script>
+  const state = { size: 1024, cold: 's3', inf: 23, es: 152 };
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function clearActivePreset() {
+    document.querySelectorAll('.p-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function setOpt(key, val, btn) {
+    clearActivePreset();
+    state[key] = val;
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    recalc();
+  }
+
+  function selectSeg(segId, idx) {
+    const btns = document.getElementById(segId).querySelectorAll('button');
+    btns.forEach((b, i) => b.classList.toggle('on', i === idx));
+  }
+
+  function applyPreset(name) {
+    clearActivePreset();
+    document.getElementById('sLogs').value = 500;
+    document.getElementById('sApmGb').value = 150;
+    document.getElementById('sInfra').value = 60;
+    document.getElementById('sApmH').value = 40;
+    state.size = 1024; selectSeg('segSize', 1);
+    state.inf = 23;    selectSeg('segInf', 1);
+    state.es = 152;    selectSeg('segEs', 0);
+
+    if (name === 'lean') {
+      document.getElementById('sIdx').value = 15;
+      state.cold = 's3'; selectSeg('segCold', 0);
+      document.getElementById('pre15').classList.add('active');
+    } else if (name === 'prod') {
+      document.getElementById('sIdx').value = 20;
+      state.cold = 's3'; selectSeg('segCold', 0);
+      document.getElementById('pre20').classList.add('active');
+    } else if (name === 'parity') {
+      document.getElementById('sIdx').value = 50;
+      state.cold = 's3'; selectSeg('segCold', 0);
+      document.getElementById('pre50').classList.add('active');
+    } else if (name === 'naive') {
+      document.getElementById('sIdx').value = 100;
+      state.cold = 'flex'; selectSeg('segCold', 1);
+      document.getElementById('pre100').classList.add('active');
+    }
+    recalc();
+  }
+
+  function recalc() {
+    const logsGb = +document.getElementById('sLogs').value;
+    const apmGb  = +document.getElementById('sApmGb').value;
+    const infraH = +document.getElementById('sInfra').value;
+    const apmH   = Math.min(infraH, +document.getElementById('sApmH').value);
+    document.getElementById('sApmH').value = apmH;
+    const idxPct = +document.getElementById('sIdx').value / 100;
+
+    document.getElementById('vLogs').textContent = `${logsGb} GB/day`;
+    document.getElementById('vApmGb').textContent = `${apmGb} GB/day`;
+    document.getElementById('vInfra').textContent = `${infraH} hosts`;
+    document.getElementById('vApmH').textContent = `${apmH} APM hosts`;
+    document.getElementById('vIdx').textContent = `${Math.round(idxPct * 100)}% indexed`;
+
+    // Elastic calculation
+    const hotStorage = (logsGb + apmGb) * 1.32 * 7 * 2;
+    const hotNodes = Math.ceil((hotStorage / 30) / 64);
+    const hotRam = hotNodes * 64;
+
+    const frzStorage = logsGb * 358;
+    const frzNodes = Math.ceil((frzStorage / 1600) / 64);
+    const frzRam = frzNodes * 64;
+
+    const totRam = hotRam + frzRam + state.es;
+    const erus = Math.ceil(totRam / 64);
+    const esCost = erus * 14000;
+    const supNodes = state.es === 152 ? 12 : 7;
+
+    // Datadog calculation
+    const ddHosts = (infraH * state.inf * 12) + (apmH * 31 * 12);
+    const apmPoolMo = apmH * 150;
+    const apmActualMo = apmGb * (365 / 12);
+    const apmOverageYr = Math.max(0, apmActualMo - apmPoolMo) * 12 * 0.10;
+
+    const annualLogsGb = logsGb * 365;
+    const ddIngest = annualLogsGb * 0.10;
+    const evPerGbM = 1024 / state.size;
+    const ddIndex100 = annualLogsGb * evPerGbM * 1.27;
+    const ddIndex = ddIndex100 * idxPct;
+
+    let ddCold = 600;
+    if (state.cold === 'flex') {
+      ddCold = (logsGb * evPerGbM * 358) * 0.05 * 12;
+      document.getElementById('rDdColdLbl').textContent = '358d Flex Storage';
+    } else {
+      document.getElementById('rDdColdLbl').textContent = 'S3 Archive + 1TB Scan';
+    }
+
+    const ddCost = ddHosts + apmOverageYr + ddIngest + ddIndex + ddCold;
+
+    // Break-even indexing %
+    const fixedWithoutIdx = ddHosts + apmOverageYr + ddIngest + ddCold;
+    const bePct = ((esCost - fixedWithoutIdx) / ddIndex100) * 100;
+
+    // Render bars & receipts
+    const maxVal = Math.max(ddCost, esCost, 1);
+    document.getElementById('ddTotal').textContent = fmt(ddCost) + '/yr';
+    document.getElementById('esTotal').textContent = fmt(esCost) + '/yr';
+    document.getElementById('ddFill').style.width = `${((ddCost / maxVal) * 100).toFixed(1)}%`;
+    document.getElementById('esFill').style.width = `${((esCost / maxVal) * 100).toFixed(1)}%`;
+    document.getElementById('esBarLbl').textContent = `Elastic Enterprise (${erus} ERUs · ${hotNodes + frzNodes + supNodes} Nodes)`;
+
+    document.getElementById('rDdHosts').textContent = fmt(ddHosts);
+    document.getElementById('rDdApmOv').textContent = fmt(apmOverageYr);
+    document.getElementById('rDdIng').textContent = fmt(ddIngest);
+    document.getElementById('rDdIdx').textContent = fmt(ddIndex);
+    document.getElementById('rDdCold').textContent = fmt(ddCold);
+
+    document.getElementById('rEsHot').textContent = `${hotNodes}n · ${hotRam} GB`;
+    document.getElementById('rEsFrz').textContent = `${frzNodes}n · ${frzRam} GB`;
+    document.getElementById('rEsSup').textContent = `${state.es} GB`;
+    document.getElementById('rEsRam').textContent = `${totRam} GB`;
+    document.getElementById('rEsEru').textContent = `${erus} ERUs`;
+
+    // Verdict banner
+    const diff = esCost - ddCost;
+    const pctDiff = (Math.abs(diff) / esCost) * 100;
+    const banner = document.getElementById('vBanner');
+    banner.className = 'verdict-pill';
+
+    const beText = bePct <= 0
+      ? 'Elastic is cheaper even at 0% live indexing under these settings'
+      : bePct >= 100
+        ? 'Datadog stays cheaper even at 100% live 7-day indexing'
+        : `Pure-license parity crossover: ${bePct.toFixed(1)}% live log indexing`;
+
+    document.getElementById('vSub').textContent = beText;
+
+    if (Math.abs(diff) <= esCost * 0.06) {
+      banner.classList.add('tie');
+      document.getElementById('vTitle').textContent = `Near-parity license (${pctDiff.toFixed(1)}% gap) — Datadog wins on zero cluster ops`;
+      document.getElementById('vDelta').textContent = (diff >= 0 ? '-' : '+') + fmt(Math.abs(diff)) + '/yr';
+      document.getElementById('ddFill').style.background = 'var(--amber)';
+      document.getElementById('ddTotal').style.color = 'var(--amber-d)';
+    } else if (diff > 0) {
+      banner.classList.add('dd-win');
+      document.getElementById('vTitle').textContent = `Datadog is ${pctDiff.toFixed(1)}% cheaper on pure list license`;
+      document.getElementById('vDelta').textContent = '-' + fmt(diff) + '/yr';
+      document.getElementById('ddFill').style.background = 'var(--teal)';
+      document.getElementById('ddTotal').style.color = 'var(--teal-d)';
+    } else {
+      banner.classList.add('es-win');
+      document.getElementById('vTitle').textContent = `Elastic is ${(Math.abs(diff) / ddCost * 100).toFixed(1)}% cheaper under this retention setting`;
+      document.getElementById('vDelta').textContent = '+' + fmt(Math.abs(diff)) + '/yr';
+      document.getElementById('ddFill').style.background = 'var(--pink)';
+      document.getElementById('ddTotal').style.color = 'var(--pink-d)';
+    }
+  }
+
+  recalc();
+</script>
+</body>
+</html>
