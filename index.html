@@ -469,9 +469,9 @@
 
 <div id="bar">
   <div class="brand" onclick="goSlide(1)" title="Back to Slide 1">Competitive briefing</div>
-  <button class="cta-pill" onclick="goSlide(6)">⚡ Live Pricing Simulator (#6) →</button>
+  <button class="cta-pill" onclick="goSlide(4)">⚡ Live Pricing Simulator (#4) →</button>
   <button class="btn" id="bPrev" onclick="prev()">←</button>
-  <span id="count">1 / 8</span>
+  <span id="count">1 / 6</span>
   <button class="btn" id="bNext" onclick="next()">→</button>
   <div class="sp"></div>
   <button class="btn" id="bDenM" onclick="setDensity(density - 1)">-</button>
@@ -490,41 +490,19 @@
 <script>
 const SLIDES = [
   {
-    file: '01-title.html',
-    title: 'Title · Full-Stack Pure License Comparison',
-    summary: 'One workload: 60 hosts, 40 APM nodes, 500 GB/d logs + 150 GB/d traces & metrics, 1-year retention.',
+    file: '01-overview.html',
+    title: 'Overview · Locked Workload & Three Numbers',
+    summary: '60 hosts, 40 APM nodes, 500 GB/d logs + 150 GB/d traces: Elastic $168k vs Datadog $96.6k (20%) & $166.2k (50%).',
     notes: [
-      'Frame the question directly: looking strictly at annual pure software licensing (zero AWS compute, zero S3 disk, zero SRE headcount, zero discounts), can Datadog beat Elastic on full-stack observability?',
-      'Anchor on one realistic microservice workload: 60 production Linux hosts (600 containers), 40 of them running APM-instrumented services, emitting 500 GB/day of logs (7 days hot + 358 days cold) plus 150 GB/day of APM traces and metrics.',
-      'Lead with honesty: if you index 100% of noisy logs for 365 days inside Datadog, Datadog loses. When you use Datadog as designed, Datadog is 42% cheaper ($96.6k vs $168k) and stays cheaper all the way up to 50% live log indexing.'
+      'Everything is locked to one production microservice workload on public US list pricing (0% discount, pure license only): 60 Linux hosts, 40 APM nodes, 500 GB/day logs (7d hot + 358d cold), and 150 GB/day APM traces & metrics.',
+      'Card 1 (Elastic Baseline): $168,000/yr (12 ERUs across 21 nodes). Click to jump directly to the step-by-step Elastic ERU equation (#2).',
+      'Card 2 (Datadog Recommended): $96,645/yr at 20% live log indexing — 42.5% cheaper than Elastic ($85,056/yr at 15% indexing). Click to jump to the Datadog SKU breakdown (#3).',
+      'Card 3 (Parity & Boundary): $166,178/yr at 50% live log indexing — tied with Elastic while running zero cluster nodes. Elastic wins only if you index 100% in-platform for 365 days ($388,865/yr).'
     ],
     src: 'Sources: datadoghq.com/pricing/ (US Annual List) · docs.datadoghq.com · Elastic Official On-Prem ERU Sizing Ratios'
   },
   {
-    file: '02-verdict.html',
-    title: 'Executive Verdict · Three Concrete Numbers',
-    summary: 'Elastic $168,000/yr (12 ERUs) vs Datadog $96,645/yr (20% indexed) vs $166,178/yr (50% parity).',
-    notes: [
-      'Elastic Full-Stack Baseline = $168,000/yr (12 ERUs at $14k/ERU across 21 cluster instances). Even unrounded exact RAM is 11 ERUs ($154,000/yr).',
-      'Datadog Production Architecture (20% 7d live indexing + 100% ingest + 365d S3 Archive) = $96,645/yr at public list price — $71,355/yr (42.5%) cheaper than Elastic.',
-      'Near-Parity Crossover (50% 7d live indexing) = $166,178/yr — practically identical license spend ($1,822 under Elastic) while indexing half of all logs and running zero Elasticsearch nodes.'
-    ],
-    src: 'All figures exclude infrastructure, S3 bucket storage, DR, and engineering labor.'
-  },
-  {
-    file: '03-hub.html',
-    title: 'Six Cost Drivers · Click a Card to Jump',
-    summary: 'Interactive hub comparing Elastic ERU mechanics against Datadog host allowances and Logging without Limits.',
-    notes: [
-      'Click any card to jump directly to the underlying math or interactive calculator during Q&A.',
-      'Cards 01 & 02 explain Elastic: APM spans and metrics hit the same 1.32x expansion and 2x HA hot storage pool as logs, plus full-stack requires 12 supporting instances (152 GB RAM).',
-      'Cards 03 & 04 explain Datadog: 40 APM hosts pool 6,000 GB/month of included trace ingestion (covering all 150 GB/day = 4,563 GB/month at $0 overage), while Logs decouple $0.10/GB ingestion from $1.27/M live indexing.',
-      'Cards 05 & 06 cover the 50% parity crossover and the exact scenarios where Elastic wins.'
-    ],
-    src: 'Interactive Hub (#3) · Click any card to inspect the step-by-step math or open the live simulator.'
-  },
-  {
-    file: '04-elastic-math.html',
+    file: '02-elastic-math.html',
     title: 'Side A · Elastic Full-Stack ERU Math',
     summary: 'Step-by-step: 12,012 GB Hot (7 nodes) + 179,000 GB Frozen (2 nodes) + 152 GB Supporting = 728 GB -> 12 ERUs.',
     notes: [
@@ -536,7 +514,7 @@ const SLIDES = [
     src: 'Formula: Hot (DI × 1.32 × 7 × 2 ÷ 30) + Frozen (500 × 358 ÷ 1600) + Supporting RAM ÷ 64 GB/ERU × $14,000.'
   },
   {
-    file: '05-datadog-math.html',
+    file: '03-datadog-math.html',
     title: 'Side B · Datadog Full-Stack SKU Math',
     summary: 'Step-by-step: $16,560 Infra Ent + $14,880 APM + $18,250 Ingest + $46,355 Index (20%) + $600 Search = $96,645/yr.',
     notes: [
@@ -548,7 +526,7 @@ const SLIDES = [
     src: 'SKUs (datadoghq.com/pricing/ US Annual): HOSTS-ENTERP $23 · HOSTS-APM $31 · LOG-INGEST $0.10 · LOGS-7DAY $1.27 · LOGS-ARCHIVE-SEARCH $0.05.'
   },
   {
-    file: '06-calculator.html',
+    file: '04-calculator.html',
     title: 'Interactive Full-Stack Pricing Simulator',
     summary: 'Adjust log volume, APM volume, host counts, live indexing %, event size, and Elastic support profile live.',
     notes: [
@@ -559,7 +537,7 @@ const SLIDES = [
     src: 'Live client-side model matching verify_fullstack_model.py to the cent.'
   },
   {
-    file: '07-tradeoffs.html',
+    file: '05-tradeoffs.html',
     title: 'Neutral Boundaries · Where Each Vendor Wins',
     summary: 'Unbiased engineering matrix: selective indexing & pooled APM vs 365-day live aggregations & sub-1KB logs.',
     notes: [
@@ -571,7 +549,7 @@ const SLIDES = [
     src: 'Sources: docs.datadoghq.com/logs/explorer/archive_search/ · docs.datadoghq.com/logs/log_configuration/rehydrating/'
   },
   {
-    file: '08-takeaway.html',
+    file: '06-takeaway.html',
     title: '60-Second Interview Script & Primary Sources',
     summary: 'Verbatim interview answer plus audited SKU table for Datadog and Elastic.',
     notes: [
